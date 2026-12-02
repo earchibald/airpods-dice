@@ -1,0 +1,39 @@
+name: PodDice
+options:
+  bundleIdPrefix: com.earchibald
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+packages:
+  DiceCore:
+    path: DiceCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    DEVELOPMENT_TEAM: LMMVWL22J9
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  PodDice:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies:
+      - package: DiceCore
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Pod Dice
+        NSMotionUsageDescription: Pod Dice reads motion from your AirPods and iPhone so that shaking them rolls the dice.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIRequiresFullScreen: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.earchibald.poddice
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
